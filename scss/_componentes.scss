@@ -1,0 +1,274 @@
+.btn {
+  color: #ffffff;
+  border: 3px solid transparent;
+  font-weight: 500;
+  border-radius: 5px;
+  transition: all 0.4s ease-in;
+  box-shadow: 0 2px 4px 1px rgba(0, 0, 0, 0.209);
+
+  &.primario {
+    background-color: $bg-btn-primario;
+    padding: 1.6rem 3rem;
+    width: 100%;
+    max-width: 24rem;
+    text-align: center;
+    display: block;
+    &:hover {
+      color: rgb(83, 104, 223);
+      background-color: #ffffff;
+      border-color: rgb(83, 104, 223);
+    }
+    &.bg {
+      color: rgb(37, 43, 70);
+      background-color: hsl(0, 0%, 97%);
+
+      &:hover {
+        background-color: #ffffff;
+        border-color: rgb(37, 43, 70);
+      }
+    }
+
+    &.medio {
+      max-width: 14rem;
+      padding-inline: 2.5rem;
+    }
+
+    &.grande {
+      max-width: 100%;
+    }
+  }
+
+  &.secundario {
+    padding: 1.5rem 3.5rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    background-color: rgb(242, 95, 58);
+    border-color: rgb(242, 95, 58);
+
+    &:hover {
+      background-color: #ffffff;
+      color: rgb(242, 95, 58);
+    }
+
+    &.medio {
+      letter-spacing: 0;
+      text-transform: none;
+      font-weight: 700;
+    }
+  }
+
+  @media (max-width:480px) {
+    &.primario{
+    
+      padding-inline: 1.0rem;
+      font-size: 1.6rem;
+    }
+  }
+}
+
+.cartao {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 34rem;
+  height: 38rem;
+  padding: 2.5rem 3rem;
+  background-color: rgba(255, 255, 255, 0);
+  position: relative;
+  box-shadow: 1px 2px 2px 0.5px rgba(0, 0, 0, 0.075);
+  border-radius: 15px;
+  &::before {
+    content: "";
+    position: absolute;
+    bottom: 110px;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: url(../images/bg-dots.svg) center center;
+  }
+
+  &.google {
+    grid-column: 1 / 2;
+    grid-row: auto;
+  }
+
+  &.mozilla {
+    grid-column: 2 / 3;
+    grid-row: 2 / 4;
+  }
+  &.opera {
+    grid-column: 3 / 4;
+    grid-row: 3 / 4;
+  }
+
+  .imagem {
+    margin-bottom: 3rem;
+    img {
+      margin: 0 auto;
+    }
+  }
+
+  .texto {
+    h4 {
+      margin-bottom: 2rem;
+      color: hsl(229, 31%, 21%);
+    }
+
+    span {
+      color: rgba(0, 0, 0, 0.589);
+    }
+  }
+
+  @media (max-width: 1200px) {
+    &.mozilla {
+      grid-row: 1 / 2;
+    }
+    &.opera {
+      grid-column: 1 / 3;
+      grid-row: 2 / 3;
+      display: flex;
+      margin: 0 auto;
+    }
+  }
+
+  @media (max-width: 768px) {
+   
+     
+      &.mozilla {
+        grid-column: 1 / 2;
+        grid-row: 2 / 3;
+      }
+
+      &.opera {
+      grid-column: 1 / 2;
+      grid-row: 3 / 4;
+      display: flex;
+      margin:initial;
+    }
+    
+  }
+}
+
+.menu-icone {
+  width: 4rem;
+  height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  img {
+    width: 2rem;
+  }
+}
+
+.menu-mobile {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  display: block;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: hidden;
+  min-height: 100vh;
+  background-color: rgb(19 36 117 / 80%);
+  z-index: 2000;
+  transition: 0.5s;
+  & > div {
+    display: flex;
+    margin-top: 4rem;
+  }
+  .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  nav {
+    width: 100%;
+    max-width: 40rem;
+    height: 45rem;
+    margin: 4rem auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    .area-link {
+      ul {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+
+        li {
+          width: 100%;
+          border-top: 2px solid #ffffff93;
+
+          &:last-child {
+            border-bottom: 2px solid #ffffff93;
+          }
+
+          &:hover {
+            a {
+              opacity: 0.6;
+            }
+          }
+        }
+        a {
+          color: #ffffff;
+          text-transform: uppercase;
+          letter-spacing: 3px;
+          padding: 1.5rem;
+          transition: opacity 0.3s ease;
+        }
+      }
+
+      .btn-mobile {
+        letter-spacing: 3px;
+        border: 3px solid #ffffff;
+        padding: 1.5rem;
+        color: #ffffff;
+        width: 100%;
+        text-align: center;
+        transition: all 0.3s ease;
+        border-radius: 5px;
+        margin-top: 2.5rem;
+        &:hover {
+          background-color: #ffffff;
+          color: rgb(37, 43, 70);
+        }
+      }
+    }
+
+    .social {
+      display: flex;
+      align-items: center;
+      margin: 0 auto;
+      gap: 2.5rem;
+
+      li {
+        &:hover {
+          svg {
+            transition: opacity 0.3s ease;
+            path {
+              opacity: 0.5;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+html {
+  &.ativo {
+    overflow: hidden;
+    .menu-mobile {
+      visibility: visible;
+      pointer-events: all;
+      overflow: auto;
+      width: 100%;
+    }
+  }
+}

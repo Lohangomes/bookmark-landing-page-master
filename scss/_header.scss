@@ -1,0 +1,52 @@
+header {
+  display: flex;
+  margin-top: 4rem;
+
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .menu-icone {
+    display: none;
+  }
+
+  nav {
+    ul {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+
+      li {
+        &:hover {
+          a {
+            color: rgb(250, 87, 87);
+          }
+        }
+      }
+
+      .link {
+        text-transform: uppercase;
+        padding: 1.5rem;
+        letter-spacing: 2px;
+        font-size: 1.6rem;
+        color: rgb(29, 30, 37);
+        transition: color 0.3s ease;
+      }
+    }
+
+    .social {
+      display: none;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .menu-icone {
+      display: flex;
+    }
+    nav {
+      display: none;
+    }
+  }
+}
